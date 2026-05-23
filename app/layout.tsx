@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Archivo, Space_Mono, Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 import { siteContent } from "@/lib/content";
+import Script from "next/script";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -95,10 +96,13 @@ export default function RootLayout({
       style={{
         backgroundColor: "#F6F7E0"
       }}
+      suppressHydrationWarning
     >
       <head>
         {/* Prevent flash of un-styled content/themes on reload */}
-        <script
+        <Script
+          id="theme-initializer"
+          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
             __html: `
               (function() {

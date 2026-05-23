@@ -28,8 +28,13 @@ export function Logo() {
 export default function Nav() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const [mounted, setMounted] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Lock body scroll when mobile menu is open
   useEffect(() => {
@@ -149,7 +154,7 @@ export default function Nav() {
         <nav className="hidden md:flex items-center gap-8 w-1/3">
           {siteContent.nav.links.map((link) => {
             const sectionId = link.href.substring(1);
-            const isActive = activeSection === sectionId;
+            const isActive = mounted && activeSection === sectionId;
             return (
               <a
                 key={link.label}
@@ -240,7 +245,7 @@ export default function Nav() {
         <nav className="flex flex-col gap-8 my-auto items-center">
           {siteContent.nav.links.map((link) => {
             const sectionId = link.href.substring(1);
-            const isActive = activeSection === sectionId;
+            const isActive = mounted && activeSection === sectionId;
             return (
               <a
                 key={link.label}
