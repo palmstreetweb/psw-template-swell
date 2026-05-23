@@ -27,6 +27,7 @@ export function Logo() {
 
 export default function Nav() {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
   const menuRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -41,6 +42,45 @@ export default function Nav() {
       document.body.classList.remove("no-scroll");
     };
   }, [isOpen]);
+
+  // Scroll Spy logic to detect active section
+  useEffect(() => {
+    const sectionIds = ["about", "lessons", "gallery"];
+    
+    // Clear active section if scrolled to top
+    const handleScroll = () => {
+      if (window.scrollY < 120) {
+        setActiveSection("");
+      }
+    };
+    window.addEventListener("scroll", handleScroll);
+
+    const observers = sectionIds.map((id) => {
+      const el = document.getElementById(id);
+      if (!el) return null;
+
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setActiveSection(id);
+          }
+        },
+        {
+          rootMargin: "-25% 0px -55% 0px", // Trigger when section occupies focal region
+          threshold: 0,
+        }
+      );
+      observer.observe(el);
+      return { observer, el };
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      observers.forEach((obs) => {
+        if (obs) obs.observer.unobserve(obs.el);
+      });
+    };
+  }, []);
 
   // Handle Escape key to close menu
   useEffect(() => {
@@ -107,15 +147,27 @@ export default function Nav() {
         
         {/* Desktop Nav: Links Left */}
         <nav className="hidden md:flex items-center gap-8 w-1/3">
-          {siteContent.nav.links.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="text-sm font-body font-bold text-ink uppercase tracking-wider hover:text-accent transition-colors duration-200"
-            >
-              {link.label}
-            </a>
-          ))}
+          {siteContent.nav.links.map((link) => {
+            const sectionId = link.href.substring(1);
+            const isActive = activeSection === sectionId;
+            return (
+              <a
+                key={link.label}
+                href={link.href}
+                className={`relative text-sm font-body font-bold uppercase tracking-wider py-1 select-none transition-all duration-300 ${
+                  isActive ? "text-accent scale-105 font-black" : "text-ink hover:text-accent"
+                }`}
+              >
+                {link.label}
+                {/* Accent Underline Animation */}
+                <span 
+                  className={`absolute bottom-0 left-0 w-full h-[2.5px] bg-accent transform transition-transform duration-300 origin-left ${
+                    isActive ? "scale-x-100" : "scale-x-0"
+                  }`} 
+                />
+              </a>
+            );
+          })}
         </nav>
 
         {/* Center Logo */}
@@ -186,16 +238,25 @@ export default function Nav() {
 
         {/* Drawer Body (Stacked links) */}
         <nav className="flex flex-col gap-8 my-auto items-center">
-          {siteContent.nav.links.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              onClick={closeMenu}
-              className="font-display text-4xl font-black uppercase tracking-tight text-ink hover:text-accent transition-colors duration-200 block min-h-[44px] flex items-center justify-center"
-            >
-              {link.label}
-            </a>
-          ))}
+          {siteContent.nav.links.map((link) => {
+            const sectionId = link.href.substring(1);
+            const isActive = activeSection === sectionId;
+            return (
+              <a
+                key={link.label}
+                href={link.href}
+                onClick={closeMenu}
+                className={`font-display text-4xl font-black uppercase tracking-tight block min-h-[44px] flex items-center justify-center transition-all duration-300 relative ${
+                  isActive ? "text-accent scale-105 font-bold" : "text-ink hover:text-accent"
+                }`}
+              >
+                {link.label}
+                {isActive && (
+                  <span className="absolute -left-6 top-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-accent rounded-full animate-ping" />
+                )}
+              </a>
+            );
+          })}
           <a
             href="#lessons"
             onClick={closeMenu}
@@ -213,3 +274,4 @@ export default function Nav() {
     </header>
   );
 }
+
