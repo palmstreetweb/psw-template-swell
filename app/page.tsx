@@ -1,5 +1,5 @@
 import Nav from "@/components/Nav";
-import { Hero, MeetCoach, LessonPackages, Testimonials, Gallery, Marquee } from "@/components/Sections";
+import { Hero, HowItWorks, MeetCoach, LessonPackages, Testimonials, FaqSection, Gallery, Marquee } from "@/components/Sections";
 import Footer from "@/components/Footer";
 import StyleSwitcher from "@/components/StyleSwitcher";
 
@@ -13,6 +13,9 @@ export default function Home() {
         {/* 2. Hero Section (Cream) */}
         <Hero />
         
+        {/* Onboarding Guide (Cream) */}
+        <HowItWorks />
+        
         {/* 3. Meet Your Coach Section (Accent flood band) */}
         <MeetCoach />
         
@@ -21,6 +24,9 @@ export default function Home() {
         
         {/* 5. Testimonials Section (Cream) */}
         <Testimonials />
+        
+        {/* FAQ Accordion (Cream) */}
+        <FaqSection />
         
         {/* 6. Gallery Section (Accent flood band) */}
         <Gallery />

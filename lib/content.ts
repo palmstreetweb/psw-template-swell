@@ -92,6 +92,23 @@ export const siteContent = {
     email: "hello@swell.example",
     built: "Built by Palm Street Web"
   },
+  steps: {
+    heading: "How it works",
+    items: [
+      { num: "01", title: "Gear up", desc: "Meet us at the shoreline to get fitted for your wetsuit and matched with a board suited for your height and weight." },
+      { num: "02", title: "Sand prep", desc: "Spend the first 15 minutes practicing paddling form, popup techniques, and ocean safety on the sand." },
+      { num: "03", title: "Catch waves", desc: "Head out into the whitewater with coach Kai by your side guiding you onto your very first rides." }
+    ]
+  },
+  faq: {
+    heading: "Frequently Asked Questions",
+    items: [
+      { question: "Do I need to know how to swim?", answer: "Yes, you should be comfortable in the water and able to swim at least 25 yards. We stay in waist-deep water for beginner lessons, but confidence is key." },
+      { question: "What is included in the lesson fee?", answer: "Every lesson includes a premium soft-top surfboard, a fitted rip-resistant wetsuit, and personalized safety and technique coaching." },
+      { question: "What should I bring with me?", answer: "Just bring a swimsuit, towel, sunscreen, drinking water, and your stoke! We take care of all the heavy gear." },
+      { question: "What happens if the weather is bad?", answer: "Safety is our priority. If surf conditions are unsafe, we will reschedule your lesson or provide a full refund." }
+    ]
+  },
   metadata: {
     title: "SWELL Surf School | Pismo Beach, CA",
     description: "Learn to surf with coach Kai at SWELL Surf School. Ocean safety, basic board handling, and green waves. Book a lesson today!",

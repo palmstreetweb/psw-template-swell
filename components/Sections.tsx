@@ -340,3 +340,74 @@ export function Marquee() {
     </section>
   );
 }
+
+export function HowItWorks() {
+  return (
+    <section className="bg-base text-ink py-16 md:py-24 px-6 md:px-12 lg:px-24 border-t border-ink/5" aria-label="How it works onboarding process">
+      <div className="max-w-7xl mx-auto">
+        <span className="font-body text-xs font-bold text-accent uppercase tracking-widest mb-3 block">
+          First Day Guide
+        </span>
+        <h2 className="font-display text-5xl md:text-7xl font-black uppercase tracking-tight text-ink mb-16">
+          {siteContent.steps.heading}
+        </h2>
+        
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+          {siteContent.steps.items.map((step) => (
+            <div key={step.num} className="group flex flex-col gap-4">
+              <span className="font-display text-6xl md:text-7xl font-black text-accent/25 group-hover:text-accent/50 transition-colors duration-300 block select-none">
+                {step.num}
+              </span>
+              <div className="border-t-2 border-accent/20 pt-4">
+                <h3 className="font-body font-bold text-xl uppercase tracking-wide text-ink mb-3 block">
+                  {step.title}
+                </h3>
+                <p className="font-body text-sm text-ink/75 leading-relaxed block">
+                  {step.desc}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function FaqSection() {
+  return (
+    <section className="bg-base text-ink py-20 md:py-24 px-6 md:px-12 lg:px-24 border-t border-ink/5" aria-label="Frequently Asked Questions">
+      <div className="max-w-4xl mx-auto">
+        <h2 className="font-display text-4xl md:text-6xl font-black uppercase tracking-tight text-center text-accent mb-16">
+          {siteContent.faq.heading}
+        </h2>
+        
+        <div className="flex flex-col">
+          {siteContent.faq.items.map((item, idx) => (
+            <details 
+              key={idx} 
+              className="group border-b border-ink/10 py-6 cursor-pointer select-none"
+            >
+              <summary className="font-body font-bold text-base md:text-lg uppercase tracking-wide text-ink list-none flex items-center justify-between outline-none hover:text-accent transition-colors duration-200">
+                <span>{item.question}</span>
+                {/* Visual plus/minus indicator */}
+                <svg 
+                  className="w-5 h-5 stroke-accent fill-none transition-transform duration-300 group-open:rotate-45" 
+                  viewBox="0 0 24 24" 
+                  strokeWidth="2.5"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v14M5 12h14" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </summary>
+              <div className="mt-4 font-body text-sm text-ink/80 leading-relaxed pl-2 cursor-text select-text">
+                <p>{item.answer}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
