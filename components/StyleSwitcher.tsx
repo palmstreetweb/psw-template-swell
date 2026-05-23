@@ -81,12 +81,12 @@ export default function StyleSwitcher() {
       {/* Main panel */}
       {isOpen && (
         <div 
-          className="bg-ink/95 text-base p-5 rounded-2xl border border-accent/30 shadow-2xl flex flex-col md:flex-row gap-6 md:gap-8 items-center max-w-[92vw] md:max-w-xl backdrop-blur-md animate-fade-in"
+          className="bg-ink/95 text-base p-5 rounded-2xl border border-accent/30 shadow-2xl flex flex-col md:flex-row gap-6 md:gap-8 items-center max-w-[92vw] md:max-w-3xl backdrop-blur-md animate-fade-in"
           role="region"
           aria-label="Style Customizer"
         >
           {/* Group 1: Color Palettes */}
-          <div className="flex flex-col items-center md:items-start">
+          <div className="flex flex-col items-center md:items-start flex-shrink-0">
             <span className="text-[10px] uppercase font-bold tracking-widest text-accent mb-2.5">
               Color Palette
             </span>
@@ -123,15 +123,16 @@ export default function StyleSwitcher() {
           </div>
 
           {/* Vertical divider */}
-          <div className="hidden md:block w-px h-12 bg-base/20 self-stretch" />
+          <div className="hidden md:block w-px h-12 bg-base/20 self-stretch flex-shrink-0" />
 
           {/* Group 2: Font Packs */}
-          <div className="flex flex-col items-center md:items-start w-full">
+          <div className="flex flex-col items-center md:items-start w-full min-w-0">
             <span className="text-[10px] uppercase font-bold tracking-widest text-accent mb-2.5">
               Font Pack
             </span>
             <div 
-              className="grid grid-cols-2 md:flex gap-1.5 w-full justify-center md:justify-start" 
+              className="grid grid-cols-2 md:flex md:flex-nowrap gap-1.5 w-full justify-center md:justify-start" 
+
               role="radiogroup" 
               aria-label="Select font combinations"
             >
