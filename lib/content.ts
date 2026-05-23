@@ -40,7 +40,7 @@ export const siteContent = {
     heading: "Meet your coach",
     body: "Meet Kai — a patient, stoked coach who reads the ocean like a map and gets first-timers standing up by day one. Safety first, fun always.",
     // source: Pexels (free commercial)
-    img: "/images/instructor.jpg"
+    img: "/images/surf-coach-kai-pismo-beach.jpg"
   },
   packages: {
     heading: "Lesson packages",
