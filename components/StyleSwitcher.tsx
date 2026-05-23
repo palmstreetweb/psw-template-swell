@@ -66,7 +66,10 @@ export default function StyleSwitcher() {
   if (!mounted) return null;
 
   return (
-    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center">
+    <div 
+      className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center select-none"
+      style={{ fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif' }}
+    >
       {/* Toggle button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
@@ -132,7 +135,6 @@ export default function StyleSwitcher() {
             </span>
             <div 
               className="grid grid-cols-2 md:flex md:flex-nowrap gap-1.5 w-full justify-center md:justify-start" 
-
               role="radiogroup" 
               aria-label="Select font combinations"
             >
@@ -145,7 +147,7 @@ export default function StyleSwitcher() {
                     role="radio"
                     aria-checked={isSelected}
                     aria-label={`${pack.label} font combination`}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-all cursor-pointer select-none text-center focus-visible:outline-2 ${
+                    className={`w-[84px] py-1.5 text-xs font-medium rounded-lg border transition-all cursor-pointer select-none text-center focus-visible:outline-2 ${
                       isSelected
                         ? "bg-accent text-on-accent border-accent font-bold"
                         : "bg-ink/50 text-base/70 border-base/20 hover:text-base hover:border-base/40"
